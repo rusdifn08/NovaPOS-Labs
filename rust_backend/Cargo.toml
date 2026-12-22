@@ -1,0 +1,29 @@
+[package]
+name = "supernova_backend"
+version = "0.1.0"
+edition = "2021"
+description = "Supernova POS — High Performance Offline Embedded Axum Backend & WiFi Sync Hub"
+authors = ["Supernova POS Team"]
+
+[lib]
+name = "supernova_backend"
+crate-type = ["cdylib", "staticlib"]
+
+[[bin]]
+name = "supernova_backend"
+path = "src/main.rs"
+
+[dependencies]
+axum = { version = "0.7", features = ["ws", "macros"] }
+tokio = { version = "1.37", features = ["full"] }
+tower = { version = "0.4", features = ["util"] }
+tower-http = { version = "0.5", features = ["cors", "trace", "fs"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.8", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+futures-util = "0.3"
+socket2 = "0.5"
+local-ip-address = "0.6"

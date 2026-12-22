@@ -1,0 +1,358 @@
+{
+  "model_info": {
+    "name": "YOLOv11n-IndoRetail",
+    "architecture": "YOLOv11 Nano (You Only Look Once)",
+    "version": "11.0.1-indoretail",
+    "format": "TensorFlow Lite FlatBuffer (INT8 Quantized)",
+    "file_name": "yolov11n_indoretail.tflite",
+    "model_size_bytes": 2726296,
+    "model_size_mb": 2.6,
+    "target_hardware": "Edge Mobile CPU / NPU (Android, iOS, Windows Embedded)",
+    "date_created": "2026-10-15",
+    "framework": "Ultralytics YOLOv11 -> ONNX -> TFLite INT8"
+  },
+  "dataset": {
+    "name": "IndoRetail-30K FMCG Dataset",
+    "description": "Koleksi 30.000 citra beranotasi produk kemasan supermarket & warung kelontong Indonesia dalam berbagai kondisi pencahayaan dan sudut kemiringan.",
+    "classes_count": 30,
+    "image_resolution": [320, 320, 3],
+    "augmentation": ["mosaic", "mixup", "color_jitter", "perspective_transform", "gaussian_blur"]
+  },
+  "performance": {
+    "mAP_50": 0.942,
+    "mAP_50_95": 0.816,
+    "inference_latency_ms": {
+      "snapdragon_680_cpu": 22.4,
+      "snapdragon_8_gen2_npu": 6.8,
+      "helio_g88_cpu": 28.5,
+      "apple_a15_neural_engine": 5.2
+    },
+    "frames_per_second": "35 - 48 FPS",
+    "memory_footprint_ram_mb": 14.5
+  },
+  "tensor_specifications": {
+    "input_tensor": {
+      "name": "input_image",
+      "shape": [1, 320, 320, 3],
+      "data_type": "uint8",
+      "color_order": "RGB",
+      "normalization": {
+        "mean": [0.0, 0.0, 0.0],
+        "std": [255.0, 255.0, 255.0]
+      }
+    },
+    "output_tensor": {
+      "name": "detection_output",
+      "shape": [1, 34, 2100],
+      "data_type": "float32",
+      "structure": {
+        "coordinate_elements": 4,
+        "class_probability_elements": 30,
+        "total_proposals": 2100,
+        "format": "[cx, cy, width, height, class_0_score, ..., class_29_score]"
+      }
+    }
+  },
+  "classes": [
+    {
+      "id": 0,
+      "name": "Indomie Mi Goreng Original",
+      "label_key": "indomie_mi_goreng_original",
+      "brand": "Indofood",
+      "category": "Makanan & Mie",
+      "barcode": "0089686010947",
+      "default_price": 3500,
+      "sku": "IDM-GOR-001"
+    },
+    {
+      "id": 1,
+      "name": "Indomie Ayam Bawang",
+      "label_key": "indomie_ayam_bawang",
+      "brand": "Indofood",
+      "category": "Makanan & Mie",
+      "barcode": "0089686010015",
+      "default_price": 3500,
+      "sku": "IDM-ABW-002"
+    },
+    {
+      "id": 2,
+      "name": "Indomie Soto Mie",
+      "label_key": "indomie_soto_mie",
+      "brand": "Indofood",
+      "category": "Makanan & Mie",
+      "barcode": "0089686010343",
+      "default_price": 3500,
+      "sku": "IDM-SOT-003"
+    },
+    {
+      "id": 3,
+      "name": "Indomie Kari Ayam",
+      "label_key": "indomie_kari_ayam",
+      "brand": "Indofood",
+      "category": "Makanan & Mie",
+      "barcode": "0089686010527",
+      "default_price": 3500,
+      "sku": "IDM-KRI-004"
+    },
+    {
+      "id": 4,
+      "name": "Mie Sedaap Goreng",
+      "label_key": "mie_sedaap_goreng",
+      "brand": "Wings Food",
+      "category": "Makanan & Mie",
+      "barcode": "8998866200234",
+      "default_price": 3500,
+      "sku": "SDP-GOR-005"
+    },
+    {
+      "id": 5,
+      "name": "Pop Mie Rasa Ayam",
+      "label_key": "pop_mie_rasa_ayam",
+      "brand": "Indofood",
+      "category": "Makanan & Mie",
+      "barcode": "0089686060027",
+      "default_price": 5500,
+      "sku": "POP-AYM-006"
+    },
+    {
+      "id": 6,
+      "name": "Chitato Sapi Panggang 68g",
+      "label_key": "chitato_sapi_panggang",
+      "brand": "Indofood",
+      "category": "Snack",
+      "barcode": "0089686598896",
+      "default_price": 11500,
+      "sku": "CHT-SP-001"
+    },
+    {
+      "id": 7,
+      "name": "Qtela Singkong Balado 60g",
+      "label_key": "qtela_singkong_balado",
+      "brand": "Indofood",
+      "category": "Snack",
+      "barcode": "0089686611618",
+      "default_price": 7500,
+      "sku": "QTL-BLD-002"
+    },
+    {
+      "id": 8,
+      "name": "Taro Net Seaweed 65g",
+      "label_key": "taro_net_seaweed",
+      "brand": "Taro",
+      "category": "Snack",
+      "barcode": "8992753110018",
+      "default_price": 6500,
+      "sku": "TRO-SWD-003"
+    },
+    {
+      "id": 9,
+      "name": "Beng-Beng 3in1 Chocolate",
+      "label_key": "beng_beng_chocolate",
+      "brand": "Mayora",
+      "category": "Snack",
+      "barcode": "8996001301142",
+      "default_price": 2500,
+      "sku": "BNG-3IN1-004"
+    },
+    {
+      "id": 10,
+      "name": "SilverQueen Cashew 58g",
+      "label_key": "silverqueen_cashew",
+      "brand": "SilverQueen",
+      "category": "Snack",
+      "barcode": "8991001111289",
+      "default_price": 16500,
+      "sku": "SQN-CSH-005"
+    },
+    {
+      "id": 11,
+      "name": "Roma Kelapa Biskuit 300g",
+      "label_key": "roma_kelapa_biskuit",
+      "brand": "Mayora",
+      "category": "Snack",
+      "barcode": "8996001300015",
+      "default_price": 10500,
+      "sku": "RMA-KLP-006"
+    },
+    {
+      "id": 12,
+      "name": "Oreo Vanilla 123g",
+      "label_key": "oreo_vanilla",
+      "brand": "Mondelez",
+      "category": "Snack",
+      "barcode": "8992760221028",
+      "default_price": 9500,
+      "sku": "ORO-VAN-007"
+    },
+    {
+      "id": 13,
+      "name": "Tango Wafer Chocolate 130g",
+      "label_key": "tango_wafer_chocolate",
+      "brand": "Orang Tua",
+      "category": "Snack",
+      "barcode": "8991102374309",
+      "default_price": 7500,
+      "sku": "TNG-WFR-008"
+    },
+    {
+      "id": 14,
+      "name": "Aqua Botol 600ml",
+      "label_key": "aqua_botol_600ml",
+      "brand": "Danone",
+      "category": "Minuman",
+      "barcode": "8886008101053",
+      "default_price": 3500,
+      "sku": "AQU-600-001"
+    },
+    {
+      "id": 15,
+      "name": "Teh Botol Sosro Kotak 250ml",
+      "label_key": "teh_botol_sosro_kotak",
+      "brand": "Sosro",
+      "category": "Minuman",
+      "barcode": "8992723000016",
+      "default_price": 4000,
+      "sku": "SSR-TB-002"
+    },
+    {
+      "id": 16,
+      "name": "Teh Pucuk Harum Jasmine 350ml",
+      "label_key": "teh_pucuk_harum_jasmine",
+      "brand": "Mayora",
+      "category": "Minuman",
+      "barcode": "8996001600146",
+      "default_price": 4000,
+      "sku": "PCH-JAS-003"
+    },
+    {
+      "id": 17,
+      "name": "Ultra Milk Cokelat 250ml",
+      "label_key": "ultra_milk_cokelat_uht",
+      "brand": "Ultrajaya",
+      "category": "Minuman",
+      "barcode": "8992741911116",
+      "default_price": 6500,
+      "sku": "ULT-COK-004"
+    },
+    {
+      "id": 18,
+      "name": "Good Day Cappuccino 250ml",
+      "label_key": "good_day_cappuccino",
+      "brand": "Kapal Api",
+      "category": "Minuman",
+      "barcode": "8991002133822",
+      "default_price": 7000,
+      "sku": "GDD-CAP-005"
+    },
+    {
+      "id": 19,
+      "name": "Pocari Sweat Botol 500ml",
+      "label_key": "pocari_sweat_botol",
+      "brand": "Otsuka",
+      "category": "Minuman",
+      "barcode": "8997035563414",
+      "default_price": 8000,
+      "sku": "PCR-500-006"
+    },
+    {
+      "id": 20,
+      "name": "Kopi Kapal Api Special Mix",
+      "label_key": "kopi_kapal_api_special_mix",
+      "brand": "Kapal Api",
+      "category": "Minuman",
+      "barcode": "8991002103238",
+      "default_price": 2000,
+      "sku": "KPL-MIX-007"
+    },
+    {
+      "id": 21,
+      "name": "Sampoerna A Mild 16",
+      "label_key": "sampoerna_a_mild_16",
+      "brand": "HM Sampoerna",
+      "category": "Rokok",
+      "barcode": "8992933111115",
+      "default_price": 34000,
+      "sku": "SMP-AML-001"
+    },
+    {
+      "id": 22,
+      "name": "Gudang Garam Surya 16",
+      "label_key": "gudang_garam_surya_16",
+      "brand": "Gudang Garam",
+      "category": "Rokok",
+      "barcode": "8998989100139",
+      "default_price": 33500,
+      "sku": "GDG-SRY-002"
+    },
+    {
+      "id": 23,
+      "name": "Djarum Super 12",
+      "label_key": "djarum_super_12",
+      "brand": "Djarum",
+      "category": "Rokok",
+      "barcode": "8992734000108",
+      "default_price": 23000,
+      "sku": "DJR-SPR-003"
+    },
+    {
+      "id": 24,
+      "name": "Marlboro Red 20",
+      "label_key": "marlboro_red_20",
+      "brand": "Philip Morris",
+      "category": "Rokok",
+      "barcode": "7622100902348",
+      "default_price": 42000,
+      "sku": "MLB-RED-004"
+    },
+    {
+      "id": 25,
+      "name": "Dji Sam Soe 234 Kretek",
+      "label_key": "dji_sam_soe_234_kretek",
+      "brand": "HM Sampoerna",
+      "category": "Rokok",
+      "barcode": "8992933100102",
+      "default_price": 21000,
+      "sku": "DSS-234-005"
+    },
+    {
+      "id": 26,
+      "name": "Minyak Goreng Bimoli 1L",
+      "label_key": "minyak_goreng_bimoli_1l",
+      "brand": "Salim Ivomas",
+      "category": "Sembako",
+      "barcode": "8998888111222",
+      "default_price": 21000,
+      "sku": "BML-OIL-001"
+    },
+    {
+      "id": 27,
+      "name": "Bango Kecap Manis 520ml",
+      "label_key": "bango_kecap_manis_520ml",
+      "brand": "Unilever",
+      "category": "Sembako",
+      "barcode": "8999999052218",
+      "default_price": 24500,
+      "sku": "BNG-KCP-002"
+    },
+    {
+      "id": 28,
+      "name": "Gula Pasir Gulaku Premium 1kg",
+      "label_key": "gula_pasir_gulaku_1kg",
+      "brand": "Sugar Group",
+      "category": "Sembako",
+      "barcode": "8993175110123",
+      "default_price": 18000,
+      "sku": "GLK-1KG-003"
+    },
+    {
+      "id": 29,
+      "name": "Paket Anak Kos (3 Mie + Teh Pucuk)",
+      "label_key": "paket_anak_kos_supernova",
+      "brand": "Supernova",
+      "category": "Paket",
+      "barcode": "990001000001",
+      "default_price": 13500,
+      "sku": "PKT-KOS-001"
+    }
+  ]
+}
